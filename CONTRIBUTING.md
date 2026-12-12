@@ -136,7 +136,7 @@ The tool generates four main files in the output directory:
 
 ### Prerequisites
 
-- Node.js >= 12
+- Node.js >= 18
 - Yarn or npm
 - TypeScript >= 4.0
 

@@ -5,6 +5,20 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Changed
+- **Minimum supported Node.js version is now 18** (previously documented as 12, but never actually supported; dependency upgrades in 1.8.1 raised the real requirement far above that)
+  - Downgraded `commander` from `^14.0.0` to `^13.1.0` (commander 14 requires Node.js >= 20)
+  - Pinned `ts-json-schema-generator` to `~1.5.1` (2.4.0 ships `glob@^11` which requires Node >= 20 despite declaring `node >= 18`; 2.5.0+ requires Node >= 22)
+  - Pinned `ts-morph` to `~25.0.0` (26.0.0 pulls `minimatch@^10` → `brace-expansion@^5.0.8` which requires Node >= 20)
+  - Added an explicit `engines` field (`node >= 18.0.0`) to `package.json` so unsupported Node versions fail fast with a clear error during installation
+
+### Fixed
+- **The published package never contained the compiled `dist/` output**: `.gitignore` excludes `dist` and there was no `files` field or `.npmignore`, so npm silently dropped the build output from every release. Added `"files": ["dist"]` so `npm publish`/`pack` ships the real JS entry points (`main: dist/lib.js`, `bin: dist/index.js`)
+- `dist` now also ships `.d.ts` type declarations (`declaration: true`), and compiled test artifacts are excluded from the build
+- `SchemaGenerator`'s path fields were class field initializers depending on constructor parameters — fine under tsc, but they read `this.options` before it is assigned under esbuild-based runners (tsx/jiti). They are now assigned inside the constructor, so the TS sources behave identically under both
+
 ## [1.8.1] - 2024-08-25
 
 ### Changed
