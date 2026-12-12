@@ -14,6 +14,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Pinned `ts-morph` to `~25.0.0` (26.0.0 pulls `minimatch@^10` → `brace-expansion@^5.0.8` which requires Node >= 20)
   - Added an explicit `engines` field (`node >= 18.0.0`) to `package.json` so unsupported Node versions fail fast with a clear error during installation
 
+### Fixed
+- **The published package never contained the compiled `dist/` output**: `.gitignore` excludes `dist` and there was no `files` field or `.npmignore`, so npm silently dropped the build output from every release. Added `"files": ["dist"]` so `npm publish`/`pack` ships the real JS entry points (`main: dist/lib.js`, `bin: dist/index.js`)
+- `dist` now also ships `.d.ts` type declarations (`declaration: true`), and compiled test artifacts are excluded from the build
+- `SchemaGenerator`'s path fields were class field initializers depending on constructor parameters — fine under tsc, but they read `this.options` before it is assigned under esbuild-based runners (tsx/jiti). They are now assigned inside the constructor, so the TS sources behave identically under both
+
 ## [1.8.1] - 2024-08-25
 
 ### Changed

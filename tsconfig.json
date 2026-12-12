@@ -4,6 +4,7 @@
         "module": "commonjs",
         "rootDir": "src",
         "outDir": "dist",
+        "declaration": true,
         "sourceMap": true,
         "resolveJsonModule": true,
         "lib": ["es6", "dom"],
@@ -15,5 +16,5 @@
         "skipLibCheck": true
     },
     "include": ["src/**/*.ts"],
-    "exclude": ["node_modules"]
+    "exclude": ["node_modules", "src/**/*.test.ts", "src/test/**"]
 }
