@@ -29,7 +29,7 @@ Automatically generate type-safe runtime validation from your existing TypeScrip
 
 ## Prerequisites
 
-- Node.js >= 12
+- Node.js >= 18
 - TypeScript >= 4.0
 - `ajv` >= 8.11.0 (peer dependency for runtime validation)
 

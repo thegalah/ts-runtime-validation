@@ -5,14 +5,17 @@
     "license": "MIT",
     "dependencies": {
         "ajv": "^8.11.0",
-        "commander": "^14.0.0",
+        "commander": "^13.1.0",
         "fdir": "^6.0.1",
         "picomatch": "^4.0.3",
-        "ts-json-schema-generator": "^2.4.0",
-        "ts-morph": "^26.0.0"
+        "ts-json-schema-generator": "~1.5.1",
+        "ts-morph": "~25.0.0"
     },
     "bin": {
         "ts-runtime-validation": "dist/index.js"
+    },
+    "engines": {
+        "node": ">=18.0.0"
     },
     "scripts": {
         "build": "tsc",
@@ -41,5 +44,6 @@
     "homepage": "https://github.com/thegalah/ts-runtime-validation#readme",
     "peerDependencies": {
         "ajv": "^8.11.0"
-    }
+    },
+    "packageManager": "yarn@1.22.22+sha1.ac34549e6aa8e7ead463a7407e1c7390f61a6610"
 }

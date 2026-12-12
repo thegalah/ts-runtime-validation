@@ -5,6 +5,15 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Changed
+- **Minimum supported Node.js version is now 18** (previously documented as 12, but never actually supported; dependency upgrades in 1.8.1 raised the real requirement far above that)
+  - Downgraded `commander` from `^14.0.0` to `^13.1.0` (commander 14 requires Node.js >= 20)
+  - Pinned `ts-json-schema-generator` to `~1.5.1` (2.4.0 ships `glob@^11` which requires Node >= 20 despite declaring `node >= 18`; 2.5.0+ requires Node >= 22)
+  - Pinned `ts-morph` to `~25.0.0` (26.0.0 pulls `minimatch@^10` → `brace-expansion@^5.0.8` which requires Node >= 20)
+  - Added an explicit `engines` field (`node >= 18.0.0`) to `package.json` so unsupported Node versions fail fast with a clear error during installation
+
 ## [1.8.1] - 2024-08-25
 
 ### Changed
